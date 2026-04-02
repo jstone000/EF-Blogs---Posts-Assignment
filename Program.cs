@@ -27,3 +27,11 @@ foreach (var item in query)
 }
 
 logger.Info("Program ended");
+
+// Temporary Menu for assignment.
+Console.WriteLine("Enter your selection:");
+Console.WriteLine("1. Display All Blogs");
+Console.WriteLine("2. Add a Blog");
+Console.WriteLine("3. Create a Post");
+Console.WriteLine("4. Display A Posts");
+Console.WriteLine("Enter q to quit");
