@@ -6,32 +6,40 @@ var logger = LogManager.Setup().LoadConfigurationFromFile(path).GetCurrentClassL
 
 logger.Info("Program started");
 
-
-// Create and save a new Blog
-Console.Write("Enter a name for a new Blog: ");
-var name = Console.ReadLine();
-
-var blog = new Blog { Name = name };
-
-var db = new DataContext();
-db.AddBlog(blog);
-logger.Info("Blog added - {name}", name);
-
-// Display all Blogs from the database
-var query = db.Blogs.OrderBy(b => b.Name);
-
-Console.WriteLine("All blogs in the database:");
-foreach (var item in query)
+Boolean running = true;
+while (running)
 {
-  Console.WriteLine(item.Name);
-}
-
-logger.Info("Program ended");
-
-// Temporary Menu for assignment.
+  // Display menu
 Console.WriteLine("Enter your selection:");
-Console.WriteLine("1. Display All Blogs");
-Console.WriteLine("2. Add a Blog");
-Console.WriteLine("3. Create a Post");
-Console.WriteLine("4. Display A Posts");
+Console.WriteLine("1) Display All Blogs");
+Console.WriteLine("2) Add a Blog");
+Console.WriteLine("3) Create a Post");
+Console.WriteLine("4) Display All Posts");
 Console.WriteLine("Enter q to quit");
+
+Console.Write("Selection: ");
+string input = Console.ReadLine();
+
+switch (input.ToLower())
+  {
+    case "1":
+      DisplayAllBlogs(logger);
+      break;
+    case "2":
+      AddBlog(logger);
+      break;
+    case "3":
+      CreatePost(logger);
+      break;  
+    case "4":
+      DisplayAllPosts(logger);
+      break;
+    case "q":
+      running = false;
+      break;
+    default:
+      Console.WriteLine("Invalid selection");
+      break;
+  }
+}
+logger.Info("Program ended");
