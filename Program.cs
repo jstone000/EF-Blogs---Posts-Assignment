@@ -29,10 +29,10 @@ switch (input.ToLower())
       AddBlog(logger);
       break;
     case "3":
-      CreatePost(logger);
+      // CreatePost(logger);
       break;  
     case "4":
-      DisplayAllPosts(logger);
+      // DisplayAllPosts(logger);
       break;
     case "q":
       running = false;
@@ -43,3 +43,24 @@ switch (input.ToLower())
   }
 }
 logger.Info("Program ended");
+
+// Method to display all blogs
+static void DisplayAllBlogs(Logger logger)
+{
+  try
+  {
+    using var context = new DataContext();
+    var blogs = context.Blogs.ToList();
+
+    Console.WriteLine("All blogs in database:");
+    foreach (var blog in blogs)
+    {
+      Console.WriteLine($"Blog ID: {blog.BlogId}, Name: {blog.Name}");
+    }
+    logger.Info("Displayed all blogs");
+  }
+  catch (Exception ex)
+  {
+    logger.Error(ex, "Error displaying blogs");
+  }
+}
