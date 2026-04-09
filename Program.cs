@@ -108,6 +108,7 @@ static void CreatePost(Logger logger)
   {
    // First, let user choose what blog they want to add the post to
     var selectedBlog = SelectBlog(logger);
+    
     if (selectedBlog == null)
     {
       return; // If no blog is selected, exit the method
