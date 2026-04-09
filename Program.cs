@@ -105,7 +105,36 @@ static void CreatePost(Logger logger)
 {
   try
   {
-   
+   // First, let user choose what blog they want to add the post to
+    var selectedBlog = SelectBlog(logger);
+    if (selectedBlog == null)
+    {
+      return; // If no blog is selected, exit the method
+    }
+
+    // Get post details from user
+    Console.Write("Enter post title: ");
+    string title = Console.ReadLine();
+
+    Console.Write("Enter post content: ");
+    string content = Console.ReadLine();
+
+    // Create new post object with user input and selected blog
+    var post = new Post
+    {
+      Title = title,
+      Content = content,
+      BlogId = selectedBlog.BlogId  // Link post to the selected blog using its ID
+    };
+
+    // Save the new post to the database
+    using var context = new DataContext();
+    context.Posts.Add(post);
+    context.SaveChanges();
+
+    // Inform user of success and log the creation
+    Console.WriteLine("Post created successfully");
+    logger.Info($"Created post: {title} in blog: {selectedBlog.Name}"); // Log successful creation
   }
   catch (Exception ex)
   {
@@ -171,7 +200,7 @@ static Blog? SelectBlog(Logger logger)
     }
 
     return selectedBlog; // Return the selected blog
-    
+
   } catch (Exception ex)
   {
     Console.WriteLine("Error selecting blog");
