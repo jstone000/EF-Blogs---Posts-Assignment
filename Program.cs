@@ -1,4 +1,5 @@
 ﻿using NLog;
+using Microsoft.EntityFrameworkCore;
 string path = Directory.GetCurrentDirectory() + "//nlog.config";
 
 // create instance of Logger
@@ -147,7 +148,41 @@ static void DisplayAllPosts(Logger logger)
 {
   try 
   {
-    
+    // Let user select which blog's posts they want to see
+    var blog = SelectBlog(logger);
+
+    // If no blog is selected, exit the method
+    if (blog == null)
+    {
+      Console.WriteLine("No blog selected. Returning to main menu.");
+      return;
+    }
+
+    // Connect to database and retrieve posts for the selected blog
+    using var context = new DataContext();
+
+    // Load all posts for the selected blog
+        var posts = context.Posts
+                           .Where(p => p.BlogId == blog.BlogId)
+                           .Include(p => p.Blog)   // Load blog info for display
+                           .ToList();
+
+
+  Console.WriteLine($"\nPosts for Blog: {blog.Name}");
+  Console.WriteLine($"Total Posts: {posts.Count}\n");
+
+  // Loop through each post and print details
+  foreach (var post in posts)
+  {
+   Console.WriteLine($"Title: {post.Title}");
+            Console.WriteLine($"Content: {post.Content}");
+            Console.WriteLine($"Blog: {post.Blog?.Name}");
+            Console.WriteLine("-----------------------------");
+
+  }
+
+  // Log successful display of posts
+ logger.Info($"Displayed posts for blog '{blog.Name}'");
   }
   catch (Exception ex)
   {
@@ -203,7 +238,7 @@ static Blog? SelectBlog(Logger logger)
 
   } catch (Exception ex)
   {
-    Console.WriteLine("Error selecting blog");
+    logger.Error(ex, "Error selecting blog");
     return null;
   }
 }
