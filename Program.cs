@@ -33,11 +33,11 @@ while (running)
       break;
 
     case "3":
-      // CreatePost(logger);     // Placeholder for future feature
+       CreatePost(logger);      // Option 3: Create a new post 
       break;
 
     case "4":
-      // DisplayAllPosts(logger); // Placeholder for future feature
+       DisplayAllPosts(logger); // Option 4: Display all posts
       break;
 
     case "q":
@@ -97,5 +97,84 @@ static void AddBlog(Logger logger)
   catch (Exception ex)
   {
     logger.Error(ex, "Error adding blog");    // Log any errors
+  }
+}
+
+// Method to create a post
+static void CreatePost(Logger logger)
+{
+  try
+  {
+   
+  }
+  catch (Exception ex)
+  {
+    logger.Error(ex, "Error creating post");        // Log any errors
+  }
+}
+
+// Method to display all posts
+static void DisplayAllPosts(Logger logger)
+{
+  try 
+  {
+    
+  }
+  catch (Exception ex)
+  {
+    logger.Error(ex, "Error displaying posts");      // Log any errors
+  }
+}
+
+// Helper method for Blog selection
+static Blog? SelectBlog(Logger logger)
+{
+  try
+  {
+    // Create a datatbase connection
+    using var context = new DataContext();
+    var blogs = context.Blogs.ToList();      // Get all blogs
+
+    // If there are no blogs, return null
+    if (blogs.Count == 0)
+    {
+      Console.WriteLine("No blogs available. Please add a blog first.");
+      return null;
+    }
+
+    // Display all blogs so user can choose one
+    Console.WriteLine("Select a blog:");
+    foreach (var blog in blogs)
+    {
+      Console.WriteLine($"{blog.BlogId}) {blog.Name}");
+    }
+
+    // Get user to select a blog by ID
+    Console.Write("Enter blog ID: ");
+    string input = Console.ReadLine();
+
+    // Using TryParse so program doesn't crash if user enters invalid input
+    if (!int.TryParse(input, out int blogId))
+    {
+      Console.WriteLine("Invalid input. Please enter a valid blog ID.");
+      return null;
+    }
+
+    // Look up the blog by id
+    var selectedBlog = context.Blogs.FirstOrDefault(b => b.BlogId == blogId);
+
+    // If no blog is found with that ID, inform the user and return null
+    if (selectedBlog == null)
+    {
+      Console.WriteLine("No blog found with that ID. Please try again.");
+      return null;
+    }
+
+    return selectedBlog; // Return the selected blog
+    
+  } catch (Exception ex)
+  {
+    Console.WriteLine("Error selecting blog");
+    return null;
   }
 }
